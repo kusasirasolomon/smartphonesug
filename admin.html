@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Product Manager</title>
+    <link rel="stylesheet" href="styles/admin.css">
+     <link rel="stylesheet" href="styles/extra.css">
+</head>
+
+<body>
+    <div id="loginBox">
+    <h2>Admin Login</h2>
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+    <button id="loginBtn">Login</button>
+    </div>
+
+    <div class="container">
+        <h1>Admin Dashboard</h1>
+
+        <!-- Add Product Form -->
+        <form id="addProductForm" class="card" style="display:none;">
+            <h2>Add New Product</h2>
+
+            <label>
+                Product Name:
+                <input type="text" id="productName" required>
+            </label>
+
+            <label>
+                Category:
+                <select id="productCategory" required>
+                    <option value="phones">samsung</option>
+                    <option value="computers">UK USED</option>
+                    <option value="shoes">OTHERS</option>
+                </select>
+            </label>
+
+            <label>
+                Image URL:
+                <!-- <input type="text" id="productImage" required> -->
+                <input id="productImage1" placeholder="Image 1" required>
+                <input id="productImage2" placeholder="Image 2">
+                <input id="productImage3" placeholder="Image 3">
+                <input id="productImage4" placeholder="Image 4">
+            </label>
+
+            <label>
+                Old Price:
+                <input type="number" id="productOldPrice" required>
+            </label>
+
+            <label>
+                New Price:
+                <input type="number" id="productPrice" required>
+            </label>
+
+            <label>
+                Description:
+                <textarea id="productDesc" rows="3"></textarea>
+            </label>
+
+            <button type="submit" class="btn">Add Product</button>
+        </form>
+
+        <h2>Existing Products</h2>
+        <ul id="productList" class="product-list"></ul>
+
+    </div>
+
+    <script type="module" src="scripts/ad1.js"></script>
+</body>
+
+</html>

@@ -15,12 +15,13 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 const firebaseConfig = {
-    apiKey: "AIzaSyAbeCdpwHJ-IEurbUN1wEBGRlXkIWCsOKI",
-    authDomain: "triplebrothersshop-b0ad6.firebaseapp.com",
-    projectId: "triplebrothersshop-b0ad6",
-    storageBucket: "triplebrothersshop-b0ad6.firebasestorage.app",
-    messagingSenderId: "1073852825422",
-    appId: "1:1073852825422:web:3b7f88cf6eb45b229a681f"
+    apiKey: "AIzaSyAa9XdaJf-d43Y1QChryV6Cn471-i8uECA",
+    authDomain: "smartphonesug-49b85.firebaseapp.com",
+    projectId: "smartphonesug-49b85",
+    storageBucket: "smartphonesug-49b85.firebasestorage.app",
+    messagingSenderId: "642993327553",
+    appId: "1:642993327553:web:aabc611de4bad12bf83340",
+    measurementId: "G-CSC4JV296S"
 };
 
 const app = initializeApp(firebaseConfig);

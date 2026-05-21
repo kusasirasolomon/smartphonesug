@@ -45,22 +45,32 @@
     <section id="checkoutForm">
         <h2>Checkout</h2>
         <form id="orderForm">
+            <input type="hidden" name="access_key" value="37618495-0abf-40a5-a3b9-246214ea557a">
+        
+            <!-- Optional but recommended -->
+            <input type="hidden" name="subject" value="New Order from Smart Phones UG">
+            <input type="hidden" name="from_name" value="Smart Phones UG">
+        
             <label>
                 Name:
                 <input type="text" name="customer_name" required>
             </label>
+        
             <label>
                 Email:
                 <input type="email" name="customer_email" required>
             </label>
+        
             <label>
-                Phone / WhatsApp:
-                <input type="tel" name="customer_contact" placeholder="07XX XXX XXX" required>
+                Phone:
+                <input type="tel" name="customer_contact" required>
             </label>
+        
             <label>
                 Message:
-                <textarea name="order_message" placeholder="Any notes for the order"></textarea>
+                <textarea name="order_message"></textarea>
             </label>
+        
             <button type="submit">Submit Order</button>
         </form>
     </section>

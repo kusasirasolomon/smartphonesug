@@ -332,3 +332,79 @@ closeCartBtn.addEventListener("click", () => {
 
 // ---------------- INIT ----------------
 updateCartUI();
+
+// ---------------- WEB3FORMS ORDER SUBMISSION ----------------
+const form = document.getElementById("orderForm");
+
+if (form) {
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const cart = getCart();
+        if (cart.length === 0) {
+            alert("Your cart is empty!");
+            return;
+        }
+
+        let orderDetails = "";
+        let total = 0;
+
+        cart.forEach(item => {
+            orderDetails += `${item.name} - UGX ${item.price}\n`;
+            total += item.price;
+        });
+
+        const formData = new FormData(form);
+
+        // ADD ORDER DETAILS
+        formData.append(
+            "message",
+            `ORDER DETAILS:\n${orderDetails}\nTOTAL: UGX ${total.toLocaleString()}`
+        );
+
+        const btn = form.querySelector("button");
+        const originalText = btn.textContent;
+
+        btn.textContent = "Sending...";
+        btn.disabled = true;
+
+        try {
+            const res = await fetch("https://api.web3forms.com/submit", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await res.json();
+
+            if (data.success) {
+                alert("✅ Order sent successfully!");
+
+                // CLEAR CART
+                saveCart([]);
+                updateCartUI();
+
+                // RESET FORM
+                form.reset();
+
+                // CLOSE CHECKOUT
+                document.getElementById("checkoutForm").style.display = "none";
+
+            } else {
+                alert("❌ Error: " + data.message);
+            }
+
+        } catch (err) {
+            console.error(err);
+            alert("Network error. Try again.");
+        }
+
+        btn.textContent = originalText;
+        btn.disabled = false;
+    });
+}
+const placeOrderBtn = document.getElementById("placeOrderBtn");
+const checkoutForm = document.getElementById("checkoutForm");
+
+placeOrderBtn.addEventListener("click", () => {
+    checkoutForm.style.display = "block";
+});
